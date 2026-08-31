@@ -30,4 +30,4 @@ def authorized_user(registered_user):
 
     registered_user["accessToken"] = response.json()["accessToken"]
 
-    yield registered_user
+    return registered_user
