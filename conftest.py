@@ -31,3 +31,17 @@ def authorized_user(registered_user):
     registered_user["accessToken"] = response.json()["accessToken"]
 
     return registered_user
+
+
+@pytest.fixture
+def user_cleanup():
+
+    access_token = []
+
+    yield access_token
+
+    if access_token:
+        response = requests.delete(f'{URL.MAIN_URL}{URL.DELETE_USER}', headers={'Authorization': access_token[0]})
+
+        if response.status_code not in (200, 202, 204, 404):
+            raise AssertionError(f'Не удалось удалить пользователя, код ошибки: {response.status_code}')

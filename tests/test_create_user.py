@@ -9,12 +9,14 @@ from helpers.generators import generate_user_data
 class TestCreateUser:
 
     @allure.title('Успешное создание пользователя')
-    def test_create_user_success(self):
+    def test_create_user_success(self, user_cleanup):
 
         user_data = generate_user_data()
 
         with allure.step('Отправляем запрос на создание пользователя'):
-         response = requests.post(f'{URL.MAIN_URL}{URL.CREATE_USER}', json=user_data) 
+         response = requests.post(f'{URL.MAIN_URL}{URL.CREATE_USER}', json=user_data)
+
+        user_cleanup.append(response.json()["accessToken"])  
 
         with allure.step('Проверяем код ответа 200'):
             assert response.status_code == 200
