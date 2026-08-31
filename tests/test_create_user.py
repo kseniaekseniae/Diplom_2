@@ -33,16 +33,10 @@ class TestCreateUser:
 
 
     @allure.title('Пользователя невозможно создать дважды: использование данных ранее созданного пользователя')
-    def test_create_user_twice_failed(self, user_data):
-
-        with allure.step('Отправляем запрос на создание пользователя'):
-            response = requests.post(f'{URL.MAIN_URL}{URL.CREATE_USER}', json=user_data)
-
-        with allure.step('Проверяем код ответа 200'):
-            assert response.status_code == 200
+    def test_create_user_twice_failed(self, registered_user):
 
         with allure.step('Отправляем повторный запрос на создание пользователя с теми же данными'):
-            response = requests.post(f'{URL.MAIN_URL}{URL.CREATE_USER}', json=user_data)
+            response = requests.post(f'{URL.MAIN_URL}{URL.CREATE_USER}', json={**registered_user["data"], "name": registered_user["name"]})
 
         with allure.step('Проверяем код ответа 403'):
             assert response.status_code == 403
