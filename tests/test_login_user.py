@@ -26,9 +26,7 @@ class TestLoginUser:
             assert "Bearer" in response.json()["accessToken"] and isinstance(response.json()["accessToken"], str)
 
         with allure.step('Проверяем, что ключ "refreshToken" есть в ответе и его значение типа str'):
-            assert "refreshToken" in response.json() and isinstance(response.json()["refreshToken"], str)
-
-        registered_user["accessToken"] = response.json()["accessToken"]
+            assert "refreshToken" in response.json() and isinstance(response.json()["refreshToken"], str)    
 
 
     @allure.title('Авторизация пользователя не пройдена: невалидные логин или пароль')

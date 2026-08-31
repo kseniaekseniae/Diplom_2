@@ -11,7 +11,7 @@ def registered_user():
 
     response = requests.post(f'{URL.MAIN_URL}{URL.CREATE_USER}', json=user_data)
 
-    registered_user_data = {"data": {"email":user_data["email"], "password":user_data["password"]}, "name": user_data["name"], "accessToken": None}
+    registered_user_data = {"data": {"email":user_data["email"], "password":user_data["password"]}, "name": user_data["name"], "accessToken": response.json()["accessToken"]}
 
     yield registered_user_data
 
