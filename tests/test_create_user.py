@@ -2,16 +2,19 @@ import pytest
 import requests
 import allure
 from data import URL, ResponseMessage
+from helpers.generators import generate_user_data
 
 
 @allure.feature('Создание пользователя')
 class TestCreateUser:
 
     @allure.title('Успешное создание пользователя')
-    def test_create_user_success(self, user_data):
+    def test_create_user_success(self):
+
+        user_data = generate_user_data()
 
         with allure.step('Отправляем запрос на создание пользователя'):
-         response = requests.post(f'{URL.MAIN_URL}{URL.CREATE_USER}', json=user_data)
+         response = requests.post(f'{URL.MAIN_URL}{URL.CREATE_USER}', json=user_data) 
 
         with allure.step('Проверяем код ответа 200'):
             assert response.status_code == 200
@@ -59,7 +62,9 @@ class TestCreateUser:
 
     @allure.title(f'Пользователя невозможно создать: отсутствие поля почты, пароля или имени в json')
     @pytest.mark.parametrize("field", ["email", "password", "name"])
-    def test_create_user_missing_reqired_field_failed(self, user_data, field):
+    def test_create_user_missing_reqired_field_failed(self, field):
+
+        user_data = generate_user_data()
 
         del user_data[field]  
 

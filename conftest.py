@@ -5,12 +5,9 @@ from helpers.generators import generate_user_data
 
 
 @pytest.fixture
-def user_data():
-    return generate_user_data()
+def registered_user():
 
-
-@pytest.fixture
-def registered_user(user_data):
+    user_data = generate_user_data()
 
     response = requests.post(f'{URL.MAIN_URL}{URL.CREATE_USER}', json=user_data)
 
@@ -33,6 +30,4 @@ def authorized_user(registered_user):
 
     registered_user["accessToken"] = response.json()["accessToken"]
 
-    yield registered_user    
-
-                
+    yield registered_user
